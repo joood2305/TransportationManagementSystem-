@@ -15,18 +15,15 @@ public class CreateBookingTest {
 
     @Test
     public void testCreateBookingValid() {
-        // setup
         String trackingNumber = "TRK001";
         double cargoWeight = 100.0;
         double distance = 250.0;
         double shippingCost = 500.0;
         String deliveryDate = "2026-12-20";
 
-        // calling
         Shipment shipment = booking.createBooking(trackingNumber, cargoWeight,
                 distance, shippingCost, deliveryDate);
 
-        // assertion
         assertNotNull(shipment);
         assertTrue(shipment.validateInput());
         assertEquals(ShipmentStatus.Pending, shipment.getStatus());
@@ -34,7 +31,6 @@ public class CreateBookingTest {
 
     @Test
     public void testCreateBookingZeroShippingCost() {
-        // shippingCost = 0 is allowed (shippingCost >= 0)
         Shipment shipment = booking.createBooking("TRK002", 50.0, 100.0,
                 0.0, "2026-12-20");
 
