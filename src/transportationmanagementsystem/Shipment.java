@@ -11,13 +11,7 @@ public class Shipment {
     private String deliveryDate;
     private ShipmentStatus status;
 
-    public Shipment(String trackingNumber,
-                    String fromCity,
-                    String toCity,
-                    double cargoWeight,
-                    double distance,
-                    double shippingCost,
-                    String deliveryDate) {
+   public Shipment(String trackingNumber, String fromCity, String toCity, double cargoWeight, double distance, double shippingCost, String deliveryDate) {
         this.trackingNumber = trackingNumber;
         this.fromCity = fromCity;
         this.toCity = toCity;
@@ -53,12 +47,8 @@ public class Shipment {
     }
 
     public boolean validateInput() {
-        return trackingNumber != null
-                && !trackingNumber.isEmpty()
-                && cargoWeight > 0
-                && distance > 0
-                && shippingCost >= 0;
-    }
+    return trackingNumber != null && !trackingNumber.isEmpty() && cargoWeight > 0 && distance > 0 && shippingCost >= 0;
+}
 
     public void confirmBooking() {
         if (validateInput()) {
