@@ -1,96 +1,61 @@
 package transportationmanagementsystem;
 
 import static org.junit.Assert.*;
+import java.util.ArrayList;
 import org.junit.Before;
 import org.junit.Test;
 
 public class CreateBookingTest {
 
     private CreateBooking booking;
+    private ArrayList<Shipment> shipments;
 
     @Before
     public void setUp() {
         booking = new CreateBooking();
+        shipments = new ArrayList<>();
     }
 
     @Test
     public void testCreateBookingValid() {
-        String trackingNumber = "TRK001";
-        double cargoWeight = 100.0;
-        double distance = 250.0;
-        double shippingCost = 500.0;
-        String deliveryDate = "2026-12-20";
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh",
+                100.0, "2026-12-20");
 
-        Shipment shipment = booking.createBooking(trackingNumber, cargoWeight,
-                distance, shippingCost, deliveryDate);
-
-        assertNotNull(shipment);
-        assertTrue(shipment.validateInput());
-        assertEquals(ShipmentStatus.Pending, shipment.getStatus());
+        assertNotNull(s);
+        assertEquals(ShipmentStatus.Pending, s.getStatus());
+        assertEquals(950.0, s.getDistance(), 0.001);
+        assertEquals(695.0, s.getShippingCost(), 0.001);
     }
 
     @Test
-    public void testCreateBookingZeroShippingCost() {
-        Shipment shipment = booking.createBooking("TRK002", 50.0, 100.0,
-                0.0, "2026-12-20");
+    public void testCreateBookingAddsToList() {
+        booking.createBooking(shipments, "Jeddah", "Makkah", 10.0, "2026-12-20");
 
-        assertNotNull(shipment);
-        assertEquals(ShipmentStatus.Pending, shipment.getStatus());
+        assertEquals(1, shipments.size());
     }
 
     @Test
-    public void testCreateBookingNullTrackingNumber() {
-        Shipment shipment = booking.createBooking(null, 100.0, 250.0,
-                500.0, "2026-12-20");
+    public void testCreateBookingUnknownRoute() {
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Dammam",
+                100.0, "2026-12-20");
 
-        assertNull(shipment);
-    }
-
-    @Test
-    public void testCreateBookingEmptyTrackingNumber() {
-        Shipment shipment = booking.createBooking("", 100.0, 250.0,
-                500.0, "2026-12-20");
-
-        assertNull(shipment);
+        assertNull(s);
+        assertEquals(0, shipments.size());
     }
 
     @Test
     public void testCreateBookingZeroWeight() {
-        Shipment shipment = booking.createBooking("TRK003", 0.0, 250.0,
-                500.0, "2026-12-20");
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh",
+                0.0, "2026-12-20");
 
-        assertNull(shipment);
+        assertNull(s);
     }
 
     @Test
     public void testCreateBookingNegativeWeight() {
-        Shipment shipment = booking.createBooking("TRK004", -10.0, 250.0,
-                500.0, "2026-12-20");
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh",
+                -10.0, "2026-12-20");
 
-        assertNull(shipment);
-    }
-
-    @Test
-    public void testCreateBookingZeroDistance() {
-        Shipment shipment = booking.createBooking("TRK005", 100.0, 0.0,
-                500.0, "2026-12-20");
-
-        assertNull(shipment);
-    }
-
-    @Test
-    public void testCreateBookingNegativeDistance() {
-        Shipment shipment = booking.createBooking("TRK006", 100.0, -5.0,
-                500.0, "2026-12-20");
-
-        assertNull(shipment);
-    }
-
-    @Test
-    public void testCreateBookingNegativeShippingCost() {
-        Shipment shipment = booking.createBooking("TRK007", 100.0, 250.0,
-                -1.0, "2026-12-20");
-
-        assertNull(shipment);
+        assertNull(s);
     }
 }
