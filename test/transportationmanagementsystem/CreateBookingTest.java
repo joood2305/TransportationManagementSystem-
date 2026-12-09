@@ -18,43 +18,41 @@ public class CreateBookingTest {
 
     @Test
     public void testCreateBookingValid() {
-        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh",
-                100.0, "2026-12-20");
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh", 1, "2026-12-20");
 
         assertNotNull(s);
         assertEquals(ShipmentStatus.Pending, s.getStatus());
         assertEquals(950.0, s.getDistance(), 0.001);
-        assertEquals(695.0, s.getShippingCost(), 0.001);
+        assertEquals(50.0, s.getCargoWeight(), 0.001);
+        assertEquals(595.0, s.getShippingCost(), 0.001);
     }
 
     @Test
     public void testCreateBookingAddsToList() {
-        booking.createBooking(shipments, "Jeddah", "Makkah", 10.0, "2026-12-20");
+        booking.createBooking(shipments, "Jeddah", "Makkah", 2, "2026-12-20");
 
         assertEquals(1, shipments.size());
     }
 
     @Test
     public void testCreateBookingUnknownRoute() {
-        Shipment s = booking.createBooking(shipments, "Jeddah", "Dammam",
-                100.0, "2026-12-20");
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Dammam", 1, "2026-12-20");
 
         assertNull(s);
         assertEquals(0, shipments.size());
     }
 
     @Test
-    public void testCreateBookingZeroWeight() {
-        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh",
-                0.0, "2026-12-20");
+    public void testCreateBookingInvalidCategory() {
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh", 5, "2026-12-20");
 
         assertNull(s);
+        assertEquals(0, shipments.size());
     }
 
     @Test
-    public void testCreateBookingNegativeWeight() {
-        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh",
-                -10.0, "2026-12-20");
+    public void testCreateBookingZeroCategory() {
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh", 0, "2026-12-20");
 
         assertNull(s);
     }

@@ -5,13 +5,14 @@ import java.util.UUID;
 
 public class CreateBooking {
 
-   public Shipment createBooking(ArrayList<Shipment> shipments, String fromCity, String toCity, double cargoWeight, String deliveryDate) {
+    public Shipment createBooking(ArrayList<Shipment> shipments, String fromCity, String toCity, int weightCategory, String deliveryDate) {
 
-    double distance = calculateDistance(fromCity, toCity);
-    double shippingCost = calculateShippingCost(cargoWeight, distance);
-    String trackingNumber = generateTrackingNumber();
+        double cargoWeight = getWeightFromCategory(weightCategory);
+        double distance = calculateDistance(fromCity, toCity);
+        double shippingCost = calculateShippingCost(cargoWeight, distance);
+        String trackingNumber = generateTrackingNumber();
 
-    Shipment shipment = new Shipment(trackingNumber, fromCity, toCity, cargoWeight, distance, shippingCost, deliveryDate);
+        Shipment shipment = new Shipment(trackingNumber, fromCity, toCity, cargoWeight, distance, shippingCost, deliveryDate);
 
         if (shipment.validateInput()) {
             shipment.confirmBooking();
@@ -20,6 +21,13 @@ public class CreateBooking {
         }
         System.out.println("Booking failed. Invalid information.");
         return null;
+    }
+
+    public double getWeightFromCategory(int category) {
+        if (category == 1) return 50;
+        if (category == 2) return 200;
+        if (category == 3) return 1000;
+        return 0;  
     }
 
     public double calculateDistance(String from, String to) {
