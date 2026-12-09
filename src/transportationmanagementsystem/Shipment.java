@@ -1,29 +1,47 @@
 
 package transportationmanagementsystem;
-
-
-
 public class Shipment {
-
     private String trackingNumber;
     private double cargoWeight;
     private double distance;
     private double shippingCost;
     private String deliveryDate;
     private ShipmentStatus status;
-
     public Shipment(String trackingNumber,
                     double cargoWeight,
                     double distance,
                     double shippingCost,
                     String deliveryDate) {
-
         this.trackingNumber = trackingNumber;
         this.cargoWeight = cargoWeight;
         this.distance = distance;
         this.shippingCost = shippingCost;
         this.deliveryDate = deliveryDate;
         this.status = ShipmentStatus.Pending;
+    }
+
+    public String getTrackingNumber() {
+        return trackingNumber;
+    }
+
+    public double getCargoWeight() {
+        return cargoWeight;
+    }
+
+    public double getDistance() {
+        return distance;
+    }
+
+    public double getShippingCost() {
+        return shippingCost;
+    }
+
+    public String getDeliveryDate() {
+        return deliveryDate;
+    }
+
+    public ShipmentStatus getStatus() {
+        return status;
     }
 
     public boolean validateInput() {
@@ -42,10 +60,6 @@ public class Shipment {
         } else {
             System.out.println("Invalid shipment information.");
         }
-    }
-
-    public ShipmentStatus getStatus() {
-        return status;
     }
 
     public void updateStatus(ShipmentStatus status) {
