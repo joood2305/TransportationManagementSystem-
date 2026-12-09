@@ -14,7 +14,6 @@ import transportationmanagementsystem.TransportationManagementSystem;
 
 /**
  * Employee main class.
- * Functions: View All Shipments, View Shipment Details, Update Shipment Status.
  */
 public class Employee {
 
@@ -34,7 +33,7 @@ public class Employee {
 
     public String getName() { return name; }
 
-    // ------------------------------------------------------------------ menu
+    // ------------------------------------------------------------------
 
     public void start(Scanner sc, ArrayList<Shipment> shipments) {
         while (true) {
@@ -52,9 +51,8 @@ public class Employee {
         }
     }
 
-    // ------------------------------------------------------ View All Shipments
+    // ------------------------------------------------------ 
 
-    /** Lists every shipment in the system with its current status. Returns false if there are none. */
     public boolean viewAllShipments(ArrayList<Shipment> shipments) {
         if (shipments.isEmpty()) {
             System.out.println("\nThere are no shipments yet.");
@@ -69,7 +67,7 @@ public class Employee {
         return true;
     }
 
-    // ---------------------------------------------------- View Shipment Details
+    // ----------------------------------------------------
 
     public void viewShipmentDetails(Scanner sc, ArrayList<Shipment> shipments) {
         if (!viewAllShipments(shipments)) return;
@@ -86,7 +84,7 @@ public class Employee {
         System.out.println(details);
     }
 
-    // --------------------------------------------------- Update Shipment Status
+    // ---------------------------------------------------
 
     public void updateShipmentStatus(Scanner sc, ArrayList<Shipment> shipments) {
         if (!viewAllShipments(shipments)) return;

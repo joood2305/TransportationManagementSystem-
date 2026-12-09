@@ -19,7 +19,6 @@ import transportationmanagementsystem.TransportationManagementSystem;
 
 /**
  * Customer main class.
- * Functions: Create Shipment, View My Shipments, Track Shipment.
  */
 public class Customer {
 
@@ -28,8 +27,8 @@ public class Customer {
     private final int customerId;
     private final String name;
     private final CreateBooking booking = new CreateBooking();
-    private final TrackShipment tracker = new TrackShipment();            // Track Shipment logic (teammate 3)
-    private final ArrayList<Shipment> myShipments = new ArrayList<>();   // this customer's own shipments
+    private final TrackShipment tracker = new TrackShipment();           
+    private final ArrayList<Shipment> myShipments = new ArrayList<>();  
 
     public Customer(String name) {
         this.customerId = nextId++;
@@ -42,7 +41,7 @@ public class Customer {
 
     public ArrayList<Shipment> getMyShipments() { return myShipments; }
 
-    // ------------------------------------------------------------------ menu
+    // ------------------------------------------------------------------ 
 
     public void start(Scanner sc, ArrayList<Shipment> shipments) {
         while (true) {
@@ -60,9 +59,8 @@ public class Customer {
         }
     }
 
-    // --------------------------------------------------------- Create Shipment
+    // --------------------------------------------------------- 
 
-    /** Books one or more shipments, then prints the details of everything booked. */
     public void createShipment(Scanner sc, ArrayList<Shipment> shipments) {
         ArrayList<Shipment> booked = new ArrayList<>();
 
@@ -93,7 +91,6 @@ public class Customer {
         String from;
         String to;
 
-        // choose cities until we get a route the system supports
         while (true) {
             from = chooseCity(sc, "Ship FROM which city?");
             to = chooseCity(sc, "Ship TO which city?");
@@ -146,9 +143,8 @@ public class Customer {
         }
     }
 
-    // ------------------------------------------------------- View My Shipments
+    // ------------------------------------------------------- 
 
-    /** Shows every shipment this customer has booked, with its current status. */
     public void viewMyShipments() {
         if (myShipments.isEmpty()) {
             System.out.println("\nYou have no shipments yet.");
@@ -162,9 +158,8 @@ public class Customer {
         }
     }
 
-    // ---------------------------------------------------------- Track Shipment
+    // ---------------------------------------------------------- 
 
-    /** Shows the current status for a tracking number; Enter refreshes it. */
     public void trackShipment(Scanner sc, ArrayList<Shipment> shipments) {
         String trackingNumber = TransportationManagementSystem.readNonEmpty(sc, "\nEnter tracking number: ");
 
@@ -174,7 +169,7 @@ public class Customer {
         }
 
         while (true) {
-            ShipmentStatus status = tracker.track(shipments, trackingNumber);   // asks again every refresh
+            ShipmentStatus status = tracker.track(shipments, trackingNumber);  
 
             System.out.println("\nTracking No : " + trackingNumber.trim());
             System.out.println("Status      : " + status);
