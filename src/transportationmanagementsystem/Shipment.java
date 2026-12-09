@@ -80,6 +80,13 @@ public class Shipment {
              + "Delivery    : " + deliveryDate + "\n"
              + "Status      : " + status;
     }
-}
+        public static Shipment findByTrackingNumber(java.util.ArrayList<Shipment> shipments, String trackingNumber) {
+        if (trackingNumber == null) return null;
+        String wanted = trackingNumber.trim();
+        for (Shipment s : shipments) {
+            if (s.getTrackingNumber().equalsIgnoreCase(wanted)) return s;
+        }
+        return null;
+    }}
 
 
