@@ -1,4 +1,3 @@
-
 package transportationmanagementsystem;
 
 import java.util.ArrayList;
@@ -53,25 +52,24 @@ public class CreateBooking {
         return "TRK-" + UUID.randomUUID().toString().substring(0, 8);
     }
 
-    public Shipment createBooking(ArrayList<Shipment> shipments, String fromCity,
-                                  String toCity, int cargoType, int quantity,
-                                  String deliveryDate) {
+    
+public Shipment createBooking(ArrayList<Shipment> shipments, String fromCity, String toCity, int cargoType, int quantity, String deliveryDate) {
 
-        double cargoWeight = getWeightFromCargoType(cargoType) * quantity;
-        double distance = calculateDistance(fromCity, toCity);
-        double shippingCost = calculateShippingCost(cargoWeight, distance);
-        String trackingNumber = generateTrackingNumber();
+    double cargoWeight = getWeightFromCargoType(cargoType) * quantity;
 
-        Shipment shipment = new Shipment(trackingNumber, fromCity, toCity,
-                                         cargoWeight, distance, shippingCost, deliveryDate);
+    double distance = calculateDistance(fromCity, toCity);
+    double shippingCost = calculateShippingCost(cargoWeight, distance);
+    String trackingNumber = generateTrackingNumber();
 
-        if (shipment.validateInput()) {
-            shipment.confirmBooking();
-            shipments.add(shipment);
-            return shipment;
-        } else {
-            System.out.println("Booking failed. Invalid information.");
-            return null;
-        }
+    Shipment shipment = new Shipment(trackingNumber, fromCity, toCity, cargoWeight, distance, shippingCost, deliveryDate);
+
+    if (cargoWeight > 0 && shipment.validateInput()) {
+        shipment.confirmBooking();
+        shipments.add(shipment);
+        return shipment;
+    } else {
+        System.out.println("Booking failed. Invalid information.");
+        return null;
     }
+}
 }

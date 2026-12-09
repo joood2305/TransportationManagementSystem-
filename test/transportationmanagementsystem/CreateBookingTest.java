@@ -1,3 +1,4 @@
+
 package transportationmanagementsystem;
 
 import static org.junit.Assert.*;
@@ -18,7 +19,6 @@ public class CreateBookingTest {
 
     @Test
     public void testCreateBookingValid() {
-        // Documents (5 kg) x 10 = 50 kg
         Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh", 1, 10, "2026-12-20");
 
         assertNotNull(s);
@@ -45,7 +45,6 @@ public class CreateBookingTest {
 
     @Test
     public void testCreateBookingInvalidCategory() {
-        // النوع 6 غير موجود
         Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh", 6, 1, "2026-12-20");
 
         assertNull(s);
