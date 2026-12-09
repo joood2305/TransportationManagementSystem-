@@ -1,44 +1,46 @@
 
 package transportationmanagementsystem;
+
 import java.util.ArrayList;
 import java.util.UUID;
 
 public class CreateBooking {
 
-    public Shipment createBooking(ArrayList<Shipment> shipments, String fromCity, String toCity, int weightCategory, String deliveryDate) {
-
-        double cargoWeight = getWeightFromCategory(weightCategory);
-        double distance = calculateDistance(fromCity, toCity);
-        double shippingCost = calculateShippingCost(cargoWeight, distance);
-        String trackingNumber = generateTrackingNumber();
-
-        Shipment shipment = new Shipment(trackingNumber, fromCity, toCity, cargoWeight, distance, shippingCost, deliveryDate);
-
-        if (shipment.validateInput()) {
-            shipment.confirmBooking();
-            shipments.add(shipment);
-            return shipment;
-        }
-        System.out.println("Booking failed. Invalid information.");
-        return null;
+    public String getCityName(int number) {
+        if (number == 1) return "Jeddah";
+        if (number == 2) return "Riyadh";
+        if (number == 3) return "Makkah";
+        if (number == 4) return "Dammam";
+        return "";
     }
 
-    public double getWeightFromCategory(int category) {
-        if (category == 1) return 50;
-        if (category == 2) return 200;
-        if (category == 3) return 1000;
-        return 0;  
+    public String getCargoName(int cargoType) {
+        if (cargoType == 1) return "Documents";
+        if (cargoType == 2) return "Clothes";
+        if (cargoType == 3) return "Electronics";
+        if (cargoType == 4) return "Furniture";
+        if (cargoType == 5) return "Building Materials";
+        return "";
+    }
+
+    public double getWeightFromCargoType(int cargoType) {
+        if (cargoType == 1) return 5;
+        if (cargoType == 2) return 20;
+        if (cargoType == 3) return 50;
+        if (cargoType == 4) return 200;
+        if (cargoType == 5) return 1000;
+        return 0;
     }
 
     public double calculateDistance(String from, String to) {
-        if (from.equalsIgnoreCase("Jeddah") && to.equalsIgnoreCase("Riyadh")) return 950;
-        if (from.equalsIgnoreCase("Riyadh") && to.equalsIgnoreCase("Jeddah")) return 950;
+        if (from.equals("Jeddah") && to.equals("Riyadh")) return 950;
+        if (from.equals("Riyadh") && to.equals("Jeddah")) return 950;
 
-        if (from.equalsIgnoreCase("Jeddah") && to.equalsIgnoreCase("Makkah")) return 80;
-        if (from.equalsIgnoreCase("Makkah") && to.equalsIgnoreCase("Jeddah")) return 80;
+        if (from.equals("Jeddah") && to.equals("Makkah")) return 80;
+        if (from.equals("Makkah") && to.equals("Jeddah")) return 80;
 
-        if (from.equalsIgnoreCase("Riyadh") && to.equalsIgnoreCase("Dammam")) return 410;
-        if (from.equalsIgnoreCase("Dammam") && to.equalsIgnoreCase("Riyadh")) return 410;
+        if (from.equals("Riyadh") && to.equals("Dammam")) return 410;
+        if (from.equals("Dammam") && to.equals("Riyadh")) return 410;
 
         return 0;
     }
@@ -49,5 +51,27 @@ public class CreateBooking {
 
     public String generateTrackingNumber() {
         return "TRK-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    public Shipment createBooking(ArrayList<Shipment> shipments, String fromCity,
+                                  String toCity, int cargoType, int quantity,
+                                  String deliveryDate) {
+
+        double cargoWeight = getWeightFromCargoType(cargoType) * quantity;
+        double distance = calculateDistance(fromCity, toCity);
+        double shippingCost = calculateShippingCost(cargoWeight, distance);
+        String trackingNumber = generateTrackingNumber();
+
+        Shipment shipment = new Shipment(trackingNumber, fromCity, toCity,
+                                         cargoWeight, distance, shippingCost, deliveryDate);
+
+        if (shipment.validateInput()) {
+            shipment.confirmBooking();
+            shipments.add(shipment);
+            return shipment;
+        } else {
+            System.out.println("Booking failed. Invalid information.");
+            return null;
+        }
     }
 }

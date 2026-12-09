@@ -18,7 +18,8 @@ public class CreateBookingTest {
 
     @Test
     public void testCreateBookingValid() {
-        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh", 1, "2026-12-20");
+        // Documents (5 kg) x 10 = 50 kg
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh", 1, 10, "2026-12-20");
 
         assertNotNull(s);
         assertEquals(ShipmentStatus.Pending, s.getStatus());
@@ -29,14 +30,14 @@ public class CreateBookingTest {
 
     @Test
     public void testCreateBookingAddsToList() {
-        booking.createBooking(shipments, "Jeddah", "Makkah", 2, "2026-12-20");
+        booking.createBooking(shipments, "Jeddah", "Makkah", 2, 1, "2026-12-20");
 
         assertEquals(1, shipments.size());
     }
 
     @Test
     public void testCreateBookingUnknownRoute() {
-        Shipment s = booking.createBooking(shipments, "Jeddah", "Dammam", 1, "2026-12-20");
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Dammam", 1, 1, "2026-12-20");
 
         assertNull(s);
         assertEquals(0, shipments.size());
@@ -44,7 +45,8 @@ public class CreateBookingTest {
 
     @Test
     public void testCreateBookingInvalidCategory() {
-        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh", 5, "2026-12-20");
+        // النوع 6 غير موجود
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh", 6, 1, "2026-12-20");
 
         assertNull(s);
         assertEquals(0, shipments.size());
@@ -52,7 +54,7 @@ public class CreateBookingTest {
 
     @Test
     public void testCreateBookingZeroCategory() {
-        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh", 0, "2026-12-20");
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Riyadh", 0, 1, "2026-12-20");
 
         assertNull(s);
     }

@@ -11,7 +11,9 @@ public class Shipment {
     private String deliveryDate;
     private ShipmentStatus status;
 
-   public Shipment(String trackingNumber, String fromCity, String toCity, double cargoWeight, double distance, double shippingCost, String deliveryDate) {
+    public Shipment(String trackingNumber, String fromCity, String toCity,
+                    double cargoWeight, double distance, double shippingCost,
+                    String deliveryDate) {
         this.trackingNumber = trackingNumber;
         this.fromCity = fromCity;
         this.toCity = toCity;
@@ -24,6 +26,14 @@ public class Shipment {
 
     public String getTrackingNumber() {
         return trackingNumber;
+    }
+
+    public String getFromCity() {
+        return fromCity;
+    }
+
+    public String getToCity() {
+        return toCity;
     }
 
     public double getCargoWeight() {
@@ -47,19 +57,24 @@ public class Shipment {
     }
 
     public boolean validateInput() {
-    return trackingNumber != null && !trackingNumber.isEmpty() && cargoWeight > 0 && distance > 0 && shippingCost >= 0;
-}
-
-    public void confirmBooking() {
-        if (validateInput()) {
-            System.out.println("Booking confirmed successfully!");
-        } else {
-            System.out.println("Invalid shipment information.");
+        if (cargoWeight <= 0) {
+            return false;
         }
+        if (distance <= 0) {
+            return false;
+        }
+        if (deliveryDate == null || deliveryDate.equals("")) {
+            return false;
+        }
+        return true;
     }
 
-    public void updateStatus(ShipmentStatus status) {
-        this.status = status;
+    public void confirmBooking() {
+        // الحجز تأكد
+    }
+
+    public void updateStatus(ShipmentStatus newStatus) {
+        this.status = newStatus;
     }
 
     public String getDetails() {
