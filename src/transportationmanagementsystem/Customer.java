@@ -4,18 +4,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
-import transportationmanagementsystem.CreateBooking;
-import transportationmanagementsystem.CreateBooking;
-import transportationmanagementsystem.CreateBooking;
-import transportationmanagementsystem.Shipment;
-import transportationmanagementsystem.Shipment;
-import transportationmanagementsystem.Shipment;
-import transportationmanagementsystem.ShipmentStatus;
-import transportationmanagementsystem.ShipmentStatus;
-import transportationmanagementsystem.ShipmentStatus;
-import transportationmanagementsystem.TransportationManagementSystem;
-import transportationmanagementsystem.TransportationManagementSystem;
-import transportationmanagementsystem.TransportationManagementSystem;
 
 /**
  * Customer main class.
@@ -36,9 +24,7 @@ public class Customer {
     }
 
     public int getCustomerId() { return customerId; }
-
     public String getName() { return name; }
-
     public ArrayList<Shipment> getMyShipments() { return myShipments; }
 
     // ------------------------------------------------------------------ 
@@ -98,8 +84,7 @@ public class Customer {
             if (from.equals(to)) {
                 System.out.println("Origin and destination cannot be the same city. Please choose again.");
             } else if (booking.calculateDistance(from, to) <= 0) {
-                System.out.println("Sorry, there is no available route between " + from + " and " + to
-                        + ". Please choose again.");
+                System.out.println("Sorry, there is no available route between " + from + " and " + to + ". Please choose again.");
             } else {
                 break;
             }
@@ -110,9 +95,7 @@ public class Customer {
             System.out.println(i + ". " + booking.getCargoName(i));
         }
         int cargoType = TransportationManagementSystem.readInt(sc, "Choose cargo type: ", 1, 5);
-
         int quantity = TransportationManagementSystem.readInt(sc, "Number of items: ", 1, 100000);
-
         String deliveryDate = readDeliveryDate(sc);
 
         return booking.createBooking(shipments, from, to, cargoType, quantity, deliveryDate);
@@ -163,13 +146,13 @@ public class Customer {
     public void trackShipment(Scanner sc, ArrayList<Shipment> shipments) {
         String trackingNumber = TransportationManagementSystem.readNonEmpty(sc, "\nEnter tracking number: ");
 
-        if (tracker.track(shipments, trackingNumber) == null) {
-            System.out.println("Invalid tracking number. No shipment found.");
-            return;
-        }
-
         while (true) {
-            ShipmentStatus status = tracker.track(shipments, trackingNumber);  
+            ShipmentStatus status = tracker.track(shipments, trackingNumber);   // one call per refresh
+
+            if (status == null) {
+                System.out.println("Invalid tracking number. No shipment found.");
+                return;
+            }
 
             System.out.println("\nTracking No : " + trackingNumber.trim());
             System.out.println("Status      : " + status);

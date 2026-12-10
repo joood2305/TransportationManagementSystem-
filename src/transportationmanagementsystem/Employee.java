@@ -2,15 +2,6 @@ package transportationmanagementsystem;
 
 import java.util.ArrayList;
 import java.util.Scanner;
-import transportationmanagementsystem.Shipment;
-import transportationmanagementsystem.Shipment;
-import transportationmanagementsystem.Shipment;
-import transportationmanagementsystem.ShipmentStatus;
-import transportationmanagementsystem.ShipmentStatus;
-import transportationmanagementsystem.ShipmentStatus;
-import transportationmanagementsystem.TransportationManagementSystem;
-import transportationmanagementsystem.TransportationManagementSystem;
-import transportationmanagementsystem.TransportationManagementSystem;
 
 /**
  * Employee main class.
@@ -50,6 +41,14 @@ public class Employee {
             else return;
         }
     }
+    
+        private boolean hasShipments(ArrayList<Shipment> shipments) {
+        if (shipments.isEmpty()) {
+            System.out.println("\nThere are no shipments yet.");
+            return false;
+        }
+        return true;
+    }
 
     // ------------------------------------------------------ 
 
@@ -61,8 +60,7 @@ public class Employee {
 
         System.out.println("\n===== All Shipments (" + shipments.size() + ") =====");
         for (Shipment s : shipments) {
-            System.out.println(s.getTrackingNumber() + "  |  " + s.getFromCity() + " -> "
-                    + s.getToCity() + "  |  " + s.getStatus());
+            System.out.println(s.getTrackingNumber() + "  |  " + s.getFromCity() + " -> " + s.getToCity() + "  |  " + s.getStatus());
         }
         return true;
     }
@@ -87,17 +85,17 @@ public class Employee {
     // ---------------------------------------------------
 
     public void updateShipmentStatus(Scanner sc, ArrayList<Shipment> shipments) {
-        if (!viewAllShipments(shipments)) return;
+        if (!hasShipments(shipments)) return;
 
-        String trackingNumber = TransportationManagementSystem.readNonEmpty(sc, "\nEnter tracking number: ");
+        String trackingNumber = TransportationManagementSystem.readNonEmpty(sc, "\nEnter tracking number (option 1 shows all): ");
         String details = viewer.getDetails(shipments, trackingNumber);
 
         if (details == null) {
             System.out.println("Shipment not found. Please check the tracking number.");
             return;
         }
-
-        System.out.println("\n===== Shipment Details =====");
+        
+                System.out.println("\n===== Shipment Details =====");
         System.out.println(details);
 
         ShipmentStatus[] statuses = ShipmentStatus.values();
@@ -113,5 +111,4 @@ public class Employee {
         } else {
             System.out.println("Status was not updated. The shipment may already be " + newStatus + ".");
         }
-    }
-}
+}}
