@@ -37,7 +37,7 @@ public class CreateBookingTest {
 
     @Test
     public void testCreateBookingUnknownRoute() {
-        Shipment s = booking.createBooking(shipments, "Jeddah", "Dammam", 1, 1, "2026-12-20");
+        Shipment s = booking.createBooking(shipments, "Jeddah", "Tabuk", 1, 1, "2026-12-20");
 
         assertNull(s);
         assertEquals(0, shipments.size());

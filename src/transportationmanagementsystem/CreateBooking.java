@@ -31,18 +31,25 @@ public class CreateBooking {
         return 0;
     }
 
-    public double calculateDistance(String from, String to) {
-        if (from.equals("Jeddah") && to.equals("Riyadh")) return 950;
-        if (from.equals("Riyadh") && to.equals("Jeddah")) return 950;
+   public double calculateDistance(String from, String to) {
+    if (from.equals("Jeddah") && to.equals("Riyadh")) return 950;
+    if (from.equals("Jeddah") && to.equals("Makkah")) return 80;
+    if (from.equals("Jeddah") && to.equals("Dammam")) return 1330;
 
-        if (from.equals("Jeddah") && to.equals("Makkah")) return 80;
-        if (from.equals("Makkah") && to.equals("Jeddah")) return 80;
+    if (from.equals("Riyadh") && to.equals("Jeddah")) return 950;
+    if (from.equals("Riyadh") && to.equals("Makkah")) return 870;
+    if (from.equals("Riyadh") && to.equals("Dammam")) return 410;
 
-        if (from.equals("Riyadh") && to.equals("Dammam")) return 410;
-        if (from.equals("Dammam") && to.equals("Riyadh")) return 410;
+    if (from.equals("Makkah") && to.equals("Jeddah")) return 80;
+    if (from.equals("Makkah") && to.equals("Riyadh")) return 870;
+    if (from.equals("Makkah") && to.equals("Dammam")) return 1280;
 
-        return 0;
-    }
+    if (from.equals("Dammam") && to.equals("Jeddah")) return 1330;
+    if (from.equals("Dammam") && to.equals("Riyadh")) return 410;
+    if (from.equals("Dammam") && to.equals("Makkah")) return 1280;
+
+    return 0;
+}
 
     public double calculateShippingCost(double cargoWeight, double distance) {
         return 20 + (cargoWeight * 2) + (distance * 0.5);
